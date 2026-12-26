@@ -1,5 +1,5 @@
 // main.ts (macOS, ESM)
-import { app, BrowserWindow, ipcMain, globalShortcut, clipboard } from 'electron';
+import { app, BrowserWindow, ipcMain, globalShortcut, clipboard, nativeTheme } from 'electron';
 import { fileURLToPath } from 'node:url';
 import path, { dirname, join } from 'node:path';
 import fs from 'node:fs';
@@ -36,6 +36,15 @@ let win: BrowserWindow | null = null;
 let isQuitting = false;
 let tracker: ClipboardTracker | null = null;
 
+// Painted before the page renders, so it must match --bg in src/App.css.
+function windowBackground() {
+  return nativeTheme.shouldUseDarkColors ? '#0b0b0f' : '#f5f6f7';
+}
+
+nativeTheme.on('updated', () => {
+  if (win && !win.isDestroyed()) win.setBackgroundColor(windowBackground());
+});
+
 function getOrCreateWindow() {
   if (win && !win.isDestroyed()) return win;
 
@@ -46,7 +55,7 @@ function getOrCreateWindow() {
     height: 520,
     show: false, // keep hidden until we want to reveal
     titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
-    backgroundColor: '#0b0b0f',
+    backgroundColor: windowBackground(),
     webPreferences: {
       preload: PRELOAD_PATH,
       contextIsolation: true,
