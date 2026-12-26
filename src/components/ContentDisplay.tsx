@@ -20,7 +20,7 @@ export function ContentDisplay({ selectedItem }: ContentDisplayProps) {
 
   if (!selectedItem) {
     return (
-      <main className="flex-1 flex items-center justify-center p-6">
+      <main className="flex-1 flex items-center justify-center p-6 bg-[color:var(--bg-surface)]">
         <div className="flex flex-col items-center gap-3 text-[color:var(--fg-subtle)]">
           <ClipboardList className="w-8 h-8" strokeWidth={1.5} />
           <p className="text-sm">Select an item to preview it</p>
@@ -40,7 +40,7 @@ export function ContentDisplay({ selectedItem }: ContentDisplayProps) {
   const lineCount = selectedItem.content.split('\n').length;
 
   return (
-    <main className="flex-1 min-w-0 flex flex-col h-full">
+    <main className="flex-1 min-w-0 flex flex-col h-full bg-[color:var(--bg-surface)]">
       <div className="flex-1 min-h-0 overflow-auto px-6 pt-4 pb-3">
         <pre className="text-[13px] leading-relaxed text-[color:var(--fg)] whitespace-pre-wrap break-words font-[var(--font-mono)]">
           {selectedItem.content}

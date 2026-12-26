@@ -7,6 +7,7 @@
         monospace;
     --bg: #0b0b0f;
     --bg-elev: #13131a;
+    --bg-surface: #0b0b0f;
     --bg-hover: #1b1b24;
     --border: #23232b;
     --border-strong: #2c2c37;
@@ -16,7 +17,29 @@
     --accent: #818cf8;
     --accent-bg: rgba(129, 140, 248, 0.12);
     --accent-fg: #eef2ff;
+    --star: oklch(82.8% 0.189 84.429);
     --shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Follows the macOS appearance setting. Keep --bg in sync with
+   windowBackground() in electron/main.ts. */
+@media (prefers-color-scheme: light) {
+    :root {
+        --bg: #f5f6f7;
+        --bg-elev: #ffffff;
+        --bg-surface: #ffffff;
+        --bg-hover: #e9ebee;
+        --border: #dde0e4;
+        --border-strong: #c7cbd1;
+        --fg: #1b1d20;
+        --fg-muted: #53575e;
+        --fg-subtle: #5f646c;
+        --accent: #0b63ce;
+        --accent-bg: rgba(11, 99, 206, 0.1);
+        --accent-fg: #ffffff;
+        --star: #b86e00;
+        --shadow: 0 10px 40px rgba(27, 29, 32, 0.18);
+    }
 }
 
 html,

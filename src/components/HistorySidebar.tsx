@@ -13,7 +13,7 @@ function CopyButton({ content }: { content: string }) {
       onClick={onClick}
       aria-label="Paste"
       title="Paste"
-      className="h-7 w-7 inline-flex items-center justify-center rounded-md border border-[color:var(--border)] bg-[color:var(--bg)] text-[color:var(--fg-subtle)] hover:text-[color:var(--fg)] hover:bg-[color:var(--bg-hover)] transition-opacity opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+      className="h-7 w-7 inline-flex items-center justify-center rounded-md border border-[color:var(--border)] bg-[color:var(--bg-surface)] text-[color:var(--fg-subtle)] hover:text-[color:var(--fg)] hover:bg-[color:var(--bg-hover)] transition-opacity opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
     >
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
@@ -41,9 +41,9 @@ function StarButton({
       onClick={onClick}
       aria-label={isStarred ? 'Unstar' : 'Star'}
       title={isStarred ? 'Unstar' : 'Star'}
-      className={`h-7 w-7 inline-flex items-center justify-center rounded-md border border-[color:var(--border)] bg-[color:var(--bg)] hover:bg-[color:var(--bg-hover)] transition-opacity ${
+      className={`h-7 w-7 inline-flex items-center justify-center rounded-md border border-[color:var(--border)] bg-[color:var(--bg-surface)] hover:bg-[color:var(--bg-hover)] transition-opacity ${
         isStarred
-          ? 'text-amber-400 opacity-100'
+          ? 'text-[color:var(--star)] opacity-100'
           : 'text-[color:var(--fg-subtle)] hover:text-[color:var(--fg)] opacity-0 group-hover:opacity-100 focus-visible:opacity-100'
       }`}
     >
